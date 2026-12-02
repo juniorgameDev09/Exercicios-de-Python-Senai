@@ -1,0 +1,54 @@
+saldo = 1000
+sc = 1234
+SN = int(input("Digite sua senha: "))
+while SN != sc:
+    print("Senha incorreta")
+    SN = int(input("Digite sua senha: "))
+
+print(" ")
+print("SEJA BEM VINDO")
+
+
+while True:
+    print("==" * 40)
+    print("Banco senai")
+    print("==" * 40)
+
+    print(" ")
+    print("1 - Consultar Saldo")
+    print("2 - Realizar Deposito ")
+    print("3 - Realizar Saque")
+    print("4-  Realizar Transferência ")
+    print("0 - Sair Do Sistema")
+    print("=" * 40)
+
+    op = int(input("Digite sua opcao: "))
+    if op == 0:
+        print("Volte sempre")
+        break
+    elif op == 1:
+        print(f"O seu saldo e de {saldo}")
+    elif op == 2:
+        d = float(input("Digite o valor do deposito: "))
+        if d < 0:
+            print("Valores negativos não depositaveis")
+        else:
+          saldo = saldo + d
+          print(f"O seu saldo após o deposito ficou de {saldo}R$")
+    elif op == 3:
+        s = float(input("Digite o valor do saque: "))
+        if saldo < s:
+            print("Saldo insuficiente na conta")
+        else:
+            saldo = saldo - s
+            print(f"O seu saldo após o saque ficou de {saldo}R$")
+    elif op == 4:
+        t = float(input("Digite o valor que irá trasferir: "))
+        p = input("Digite para quem será a trasferência")
+        if saldo < t:
+            print("Saldo insuficiente na conta para transferir")
+        else:
+            saldo = saldo - t
+            print(f"Você trasferiu {t}R$ para {p} e seu saldo após a transferencia ficou de {saldo}R$")
+    else:
+        print("Opcao invalida")
